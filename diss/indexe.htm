@@ -1,0 +1,245 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>Abstract - Margarita Nagapetyan - Automated detection of infected processes in distributed systems</title>
+  <link rel="stylesheet" type="text/css" href="../css/style.css">
+</head>
+
+<body lang="en">
+
+	<div id="topblock">
+		<div id="langbox">
+			<a href="index.htm"><img src="../images/ru-flag.png" alt="Русский" title="Русский" width="24" height="20" style="color: #ffff;">ru</a> 
+		</div>
+		<div id="menu">
+			<a class="button color" href="../indexe.htm">Resume</a>
+			<a class="button colorfix">Abstract</a>
+		</div>
+		<div id="donntu">
+			<a class="button color" href="https://inter.kubsu.ru/" target=_blank>KubSu</a> &nbsp; 
+			<a class="button color" href="https://inter.kubsu.ru/" target=_blank>Masters' portal</a>
+		</div>
+	</div><!-- topblock -->
+	</div>
+
+	<div id="middleblockosn">
+		<div id="maintext">
+			
+			<h1 style="text-align: center;">An essay on the topic of graduation work</h1>
+			<p class="comment">
+			At the time of writing this abstract, the master's thesis has not yet been completed. Final completion: May 2025. The full text of the paper and materials on the topic can be obtained from the author or supervisor after the specified date.
+			</p>
+			
+			<h2>Content</h2>
+
+			<ul class=content>
+				<li class=ct1><a href="#p1">1. Relevance of the topic</a>
+				<li class=ct1><a href="#p2">2. The purpose and objectives of the study, the planned results</a>
+				
+				<li class=ct1><a href="#p3">3.  A brief overview of the first three chapters</a>
+				<li class=ct2><a href="#p31">3.1 Basic concepts and technologies in Kubernetes</a>
+				<li class=ct2><a href="#p32">3.2 Docker</a>
+				<li class=ct2><a href="#p33">3.3 Monitoring of the Kubernetes cluster.</a>
+				
+				<li class=ct1><a href="#p4">4. Results</a>
+				
+				<li class=ct1><a href="#ref">List of sources</a>
+			</ul>
+
+			<a name=p1></a>
+			<h2>1. Relevance of the topic</h2>
+			
+			<p>
+			Currently, launching applications in containers is gaining more and more popularity, as this approach significantly simplifies and automates many actions (simplification of dependency management, automation of deployment). The Kubernetes orchestrator is a priority for most companies, however, its operation can create problems in terms of security control.
+			</p>
+
+			<p> As a result, if you don't pay enough attention to security issues, attackers can find many vulnerabilities to infiltrate the cluster. This can lead to compromise of the entire infrastructure, leakage of confidential data, hacking of individual applications, or even allow an attacker to gain full control over the system and use computing resources for their own purposes. </p>
+			
+			<a name='p2'></a>
+			<h2>2. The purpose and objectives of the study, the planned results</h2>
+			
+			<p>Currently, there are tools such as static code analyzers that help minimize the attack surface in Kubernetes by checking cluster configuration and container policies before they are deployed. Unfortunately, problems arise with the use of such systems due to complicated configuration or insufficient understanding of their functioning, which leads to incorrect operation. </p>
+			
+			<p>In this regard, we set a goal to develop a program in the high-level Python programming language, designed in a helm chart for deployment in Kubernetes and designed to monitor and detect anomalies in the behavior of containers. Its main task is to check the behavior of cluster containers in runtime, which includes the creation of a large number of files, high memory and processor consumption, etc. This goal has predetermined the following main research objectives:</p>
+			
+			<p>This goal has predetermined the following main objectives of the study:</p>
+			<ol>
+				<li style="margin-left: 50px;">Analysis of the research subject area;
+				<li style="margin-left: 50px;">Identification of deficiencies in the Kubernetes system in order to form functional requirements;
+				<li style="margin-left: 50px;">Developing an application that interacts with the kube api and docker daemons on nodes and is capable of sending notifications to telegram based on detected violations of pre-established rules.;
+				<li style="margin-left: 50px;">Software product testing.
+			</ol>
+			<p>The final thesis consists of four sections, an introduction, a conclusion, and a list of references.</p>
+
+			<p>The first section provides a general description of the Kubernetes platform. At the beginning, there is an introduction to its architecture, which is necessary for a complete understanding of all the interactions taking place inside. This is followed by information about DevSecOps, which is supposed to be used when creating a software product. The main focus is on comparing with similar platforms and identifying the advantages and disadvantages of Kubernetes, based on which functional requirements are subsequently formed. Based on the chosen direction of security, the main risks in this area were also given.</p>
+			<p>The second section describes Docker, which is necessary for the deployment and management of all containers with which the final product will interact in the future.
+ It mainly provides information about the difference between containerization and virtualization, the Docker entities, and the existing positive and negative sides.</p>
+			<p>The third section describes in detail the basics of monitoring a Kubernetes cluster, namely: concepts, parameters necessary for collection and analysis, basic monitoring systems and their comparison, and a description of the Grafana visualization system.</p>
+			<p>The fourth section is devoted to the description of the created product, namely development and results. It contains information about the work of a program written in Python and interacting with Kubernetes, a comparison with existing analogues, the process of implementing the idea and the final conclusion.</p>
+			<a name=p3></a>
+			<h2>3. A brief overview of the first three chapters</h2>
+	
+			<a name=p31></a>
+			<h3 style="margin-bottom: 20px; margin-left: 35px;">3.1 Basic concepts and technologies in Kubernetes</h3>
+			<p>Kubernetes is a container management system in which the main element is a cluster formed from multiple virtual or physical machines. Each of these machines performs a specific function: a master or a working node. Figure 1 shows the general architecture of the Kubernetes platform.</p>
+			
+			<div class=img>
+				<img src="images/kuber.png" width=594 height=420 alt="The general scheme of the Kubernetes cluster [1]">
+				<p class=imgcaption>
+				Figure 1 – The general scheme of the Kubernetes cluster [1]
+				</p>
+			</div>	
+			<p>
+				If we talk about Kubernetes, then when choosing this orchestration system, you need to consider both the positive and negative sides in order to minimize possible risks. The main advantages of using the Kubernetes platform include the following:
+			</p>
+			<ul>
+				<li style="margin-left: 50px;">Open source code,</li>
+				<li style="margin-left: 50px;">Flexibility in application deployment and management,</li>
+				<li style="margin-left: 50px;">Fault tolerance,</li>
+				<li style="margin-left: 50px;">Availability of vertical and horizontal scalability,</li>
+				<li style="margin-left: 50px;">Automatic optimization of resource usage when starting containers.</li>
+			</ul>
+			<p>Despite the advantages, Kubernetes also has disadvantages. These primarily include:</p>
+			<ul>
+				<li style="margin-left: 50px;">A complex security model,</li>
+				<li style="margin-left: 50px;">The presence of a large number of entities that lead to fragmentation of the platform ecosystem,</li>
+				<li style="margin-left: 50px;">The complex process of installing and configuring the platform. There is also difficulty with manual intervention in program management,</li>
+				<li style="margin-left: 50px;">Problems with optimization and performance monitoring,</li>
+				<li style="margin-left: 50px;">Running on low-level hardware can be costly,</li>
+				<li style="margin-left: 50px;">Lack of integration with other types of systems.</li>
+			</ul>
+			<p>Thus, the Kubernetes platform provides many advantages for working with containers. However, with the development of infrastructure, new problems arise, such as complexity, high requirements, and lack of security. If they are solved, Kubernetes becomes a powerful tool for any organization.</p>
+			<p>Let's look at statistics related to Kubernetes. Figure 2 shows the results of research on the number of vulnerabilities. As you can see in this diagram, as infrastructure becomes more complex, security declines. At the moment, the task of ensuring security control when working with Kubernetes is more urgent than ever.</p>
+			<div class=img>
+				<img src="images/yaz.png" width=594 height=420 alt=" Number of vulnerabilities related to Kubernetes [8]">
+				<p class=imgcaption>
+				Figure 2 – Number of vulnerabilities related to Kubernetes [8]
+				</p>
+			</div>	
+
+			<a name=p32></a>
+			<h3 style="margin-bottom: 20px; margin-left: 35px;">3.2 Docker</h3>
+			<p>Virtualization and containerization are the most commonly used mechanisms for hosting applications in a computer system.</p>
+			<p>Virtualization uses the concept of a virtual machine as the basic unit and allows you to create software or virtual versions of computer resources, which can include storage, servers, networks, and applications.</p>
+			<p>Containerization is a lightweight alternative to virtualization using the container concept. Instead of installing an OS on each VM, containers allow you to use the actual OS servers on which the Docker container is deployed.</p>
+			<p>Docker is a platform for developing, delivering, and running container applications. Docker is available for both Linux and Windows. Figure 3 shows a general outline of the Docker architecture.</p>
+			
+			<div class=img>
+				<img src="images/docker.png" width=594 height=420 alt="Docker Architecture [5]">
+				<p class=imgcaption>
+				Figure 3 – Docker Architecture [5]
+				</p>
+			</div>
+			Let's look at the main advantages of Docker:
+			<p>Let's look at the main advantages of Docker:</p>
+			<ul>
+				<li style="margin-left: 50px;">No dependence of the application on the architecture and OS resources;</li>
+				<li style="margin-left: 50px;">Scaling;</li>
+				<li style="margin-left: 50px;">Suitable for working with microservices;</li>
+				<li style="margin-left: 50px;">Flexibility and adaptability;</li>
+				<li style="margin-left: 50px;">Isolation of containers;</li>
+				<li style="margin-left: 50px;">Simple dependency management;</li>
+				<li style="margin-left: 50px;">Simplified launch and delivery process;</li>
+				<li style="margin-left: 50px;">Optimizing resource usage;</li>
+				<li style="margin-left: 50px;">Portability;</li>
+				<li style="margin-left: 50px;">Increased security.</li>
+			</ul>
+			<p>Significant disadvantages include:</p>
+			<ul>
+				<li style="margin-left: 50px;">Load on performance;</li>
+				<li style="margin-left: 50px;">The difficulty of working on Windows and macOS;</li>
+				<li style="margin-left: 50px;">Infrastructure complexity;</li>
+				<li style="margin-left: 50px;">Dependence on Docker Registry;</li>
+				<li style="margin-left: 50px;">There is no default graphical interface.</li>
+			</ul>
+
+			<a name=p33></a>
+			<h3  style="margin-bottom: 20px; margin-left: 35px;">3.3 Kubernetes Cluster Monitoring</h3>	
+			<p>There are many third-party monitoring tools and services that provide additional functionality and information about cluster performance. Let's look at a few of them:</p>
+			<ul>
+				<li style="margin-left: 50px;">Prometheus: is the most popular and multifunctional cluster monitoring system, so when using the phrase "Kubernetes monitoring", they usually mean Prometheus. It was created in 2012 in the SoundCloud project for internal control of servers, software and networks. The main advantage, according to CloudZero, is the combination of the powerful PromQL query language with a multidimensional data model. You can also enable the use of a data acquisition method, the presence of a huge community of developers and real-time notification tools. However, due to the lack of a built-in visualization tool, you also have to use a third-party tool, for example, Grafana.</li>
+				<li style="margin-left: 50px;">cAdvisor: is a built-in open-source Kubernetes monitoring tool. The article from CloudZero highlights the function of automatic detection of active containers as advantages, the disadvantages are the lack of long–term data storage and a focus on collecting metrics directly, rather than event logs and traces. The article on Habr shows the following key features: automatic detection of all containers in a node, the presence of plug-ins for storing metrics, a web interface, and built-in Kubernetes support. According to VolgaBlob, cAdvisor is usually used as a basic data source for external monitoring systems and is not considered as an independent solution.</li>
+				<li style="margin-left: 50px;">Datadog: An article from CloudZero cites the following features of this tool: collecting real-time data on the status of services, metrics, and events in Kubernetes; managing logs, including filters and search functions; running using DaemonSet; providing full API access across the entire infrastructure. GeeksforGeeks notes that in order to use Datadog, it is necessary to install an agent on each node of the cluster that collects and subsequently sends the collected metrics to the platform itself.</li>
+				<li style="margin-left: 50px;">New Relic: is a commercial product that is very similar to Datadog in terms of functionality. According to CloudZero, New Relic can become a universal monitoring tool for K8s – with the exception of Kubernetes cost monitoring [11]</li>
+			</ul>
+			<p>Grafana is an open data visualization platform. Based on the materials from the Skillbox article, you can use it to collect dashboards with all the necessary and important information. In fact, it receives data from the specified sources and displays them in a user-friendly format, while not storing anything, but only providing graphs and diagrams.</p>
+			
+			<p>The article from SkillBox also highlights the following functional features of Grafana:</p>
+			<ul>
+				<li style="margin-left: 50px;">Assistance in carrying out diagnostics of IT systems and troubleshooting.</li>
+				<li style="margin-left: 50px;">The API allows you to create your own plugins, applications, and bots.</li>
+				<li style="margin-left: 50px;">The ability to save the dashboard as a template for further reuse or transfer to others.</li>
+				<li style="margin-left: 50px;">Script processing, so that any actions can be automated.</li>
+				<li style="margin-left: 50px;">Displaying dashboards on large screens, such as televisions, or on multiple monitors at the same time.</li>
+			</ul>
+			<p>The official Grafana website also provides information about the ability to create, disable, and change alerts using Grafana Alerting. It is also worth mentioning the existence of a panel editor that makes it easy to customize, edit, and explore all panels using a single user interface. Figure 4 shows an example of only a small part of the functionality of the panel editor.</p>
+			<div class=img>
+				<img src="images/grafana.png" width=594 height=420 alt="Panel Editor in Grafana [24]">
+				<p class=imgcaption>
+				Figure 4 – Panel Editor in Grafana [24]
+				</p>
+			</div>
+
+			<a name=p4></a>
+			<h2>Results</h2>
+			<p>In this paper, we selected the popular Kubernetes platform, which provides the convenience of scaling and deploying multicomponent applications using containers. However, it is important to note that the introduction of containers can lead to more complex infrastructure and create problems in terms of security control.</p>
+			<p>The idea of the project is to develop a program that interacts with the kube api and docker daemons on nodes and is capable of sending notifications to various channels based on detected violations of pre-established rules.</p>
+			<p>It should be noted that until February 2024, there were no analogues that could solve the previously mentioned problem, until Positive Technologies released the integrated product PT Container Security. As a result, the presence of only one analogue provided by a large company confirms the importance and relevance of this project.</p>
+			<p>As a result, as a “Proof of concept” we have developed a “skeleton” of a Python program that interacts with kubernetes via its API. It provides an analysis of the vital activity of containers and the presence of signs of unauthorized access. By executing certain commands on the remote node where the container is located, information about the state of the file system of each container is collected via SSH, for which compliance with pre-established rules is subsequently checked. The program was “packaged” as a Helm chart and deployed in a local cluster in Minikube. The concept of the program is illustrated in Figure 5.:</p>
+			
+			<div class=img>
+				<img src="images/result.png" width=594 height=520 alt="The general scheme of the program">
+				<p class=imgcaption>
+				Figure 5 – The general scheme of the program
+				</p>
+			</div>
+			
+			<p>Further research is focused on the following aspects:</p>
+			<ol>
+				<li style="margin-left: 50px;"> Use the Prometheus monitoring system to implement the rules in dynamics.
+				<li style="margin-left: 50px;"> To bring the program to a minimum level of competitiveness to begin with (to identify more relevant heuristics).
+				<li style="margin-left: 50px;"> Use Ansible for further automation at the Kubernetes level (installation and configuration of Helm templates).
+			</ol>
+			
+			<a name=ref></a>
+			<h2>List of sources</h2>
+			<ol>
+				<li style="margin-left: 50px;"><a name="ref1"></a> Что такое Kubernetes? Знакомимся с дико популярной платформой контейнерной оркестрации, 2023 – URL: <a href="https://cloud.croc.ru/blog/about-technologies/chto-takoe-kubernetes/">Ссылка</a>.
+				<li style="margin-left: 50px;"><a name="ref2"></a> DevOps: методология, принципы, подходы и технологии, 2023 – URL: <a href="URL: https://habr.com/ru/articles/745532/?amp&amp">Ссылка</a>.
+				<li style="margin-left: 50px;"><a name="ref3"></a> Как жили до Kubernetes: сравниваем самый популярный оркестратор с другими решениями, 2021 – URL: <a href="https://cloud.vk.com/blog/sravnenie-kubernetes-s-drugimi-resheniyami">Ссылка</a>.
+				<li style="margin-left: 50px;"><a name="ref4"></a> Как работает Docker: подробный гайд от техлида, 2022 – URL: <a href="https://skillbox.ru/media/code/kak-rabotaet-docker-podrobnyy-gayd-ot-tekhlida/">Ссылка</a>.
+				<li style="margin-left: 50px;"><a name="ref5"></a> Введение в Docker: образы, контейнеры и докер-файлы, 2022 – URL: <a href="https://1cloud.ru/blog/docker_start">Ссылка</a>.
+				<li style="margin-left: 50px;"><a name="ref6"></a> 10 основных рисков безопасности Kubernetes, о которых должен знать каждый специалист DevSecOps, 2022 – URL: <a href="https://android-robot.com/10-osnovnyx-riskov-bezopasnosti-kubernetes-o-kotoryx-dolzhen-znat-kazhdyj-specialist-devsecops/">Ссылка</a>.
+				<li style="margin-left: 50px;"><a name="ref7"></a> Kubernetes DevSecOps vulnerabilities and best practices, 2022 – URL: <a href="https://www.sumologic.com/blog/kubernetes-devsecops/">Ссылка</a>.
+				<li style="margin-left: 50px;"><a name="ref8"></a> Тренды Kubernetes и контейнеризации в 2023 году, 2023 – URL: <a href="https://habr.com/ru/companies/flant/articles/732152/">Ссылка</a>.
+				<li style="margin-left: 50px;"><a name="ref9"></a> Kubernetes adoption, security, and market trends report 2023, 2023 – URL: <a href="https://www.redhat.com/en/resources/kubernetes-adoption-security-market-trends-overview">Ссылка</a>.
+				<li style="margin-left: 50px;"><a name="ref10"></a> Использование драйвера хранилища OverlayFS, 2024 – URL: <a href="https://digitology.tech/docs/docker/storage/storagedriver/overlayfs-driver.html">Ссылка</a>.
+				<li style="margin-left: 50px;"><a name="ref11"></a> 25 Kubernetes Monitoring Tools And Best Practices In 2025, 2022 – URL: <a href="https://www.cloudzero.com/blog/kubernetes-monitoring/">Ссылка</a>.
+				<li style="margin-left: 50px;"><a name="ref12"></a> Kubernetes – Monitoring, 2024 – URL: <a href="https://www.geeksforgeeks.org/kubernetes-monitoring/">Ссылка</a>.
+				<li style="margin-left: 50px;"><a name="ref13"></a> Сравнение сред мониторинга контейнеризации на примере Kubernetes, 2019 – URL: <a href="https://blog.volgablob.ru/?p=2159#Описание_способов_мониторинга_Kubernetes">Ссылка</a>.
+				<li style="margin-left: 50px;"><a name="ref14"></a> Kubernetes Prometheus, 2024 – URL: <a href="https://translated.turbopages.org/proxy_u/en-ru.ru.ef93dde8-67840150-93863251-74722d776562/https/www.geeksforgeeks.org/kubernetes-prometheus/">Ссылка</a>.
+				<li style="margin-left: 50px;"><a name="ref15"></a> Не New Relic’ом один: взгляд на Datadog и Atatus, 2019 – URL: <a href="https://habr.com/ru/companies/flant/articles/465177/">Ссылка</a>.
+				<li style="margin-left: 50px;"><a name="ref16"></a> Мониторинг и Kubernetes (обзор и видео доклада), 2018 – URL: <a href="https://habr.com/ru/companies/flant/articles/412901">Ссылка</a>.
+				<li style="margin-left: 50px;"><a name="ref17"></a> Мониторинг кластера Kubernetes: общий обзор и знакомство с Prometheus, 2020 – URL: <a href="https://habr.com/ru/companies/slurm/articles/516748/">Ссылка</a>.
+				<li style="margin-left: 50px;"><a name="ref18"></a> Kubernetes Monitoring: A Practical Guide, 2025 – URL: <a href="https://komodor.com/learn/kubernetes-monitoring-a-practical-guide/">Ссылка</a>.
+				<li style="margin-left: 50px;"><a name="ref19"></a> Complete Kubernetes Monitoring Guide, 2023 – URL:  <a href="https://sematext.com/guides/kubernetes-monitoring/">Ссылка</a>.
+				<li style="margin-left: 50px;"><a name="ref20"></a> Prometheus, не уходи: 6 альтернативных инструментов мониторинга для Kubernetes, 2020 – URL: <a href="https://habr.com/ru/companies/vdsina/articles/501938/">Ссылка</a>.
+				<li style="margin-left: 50px;"><a name="ref21"></a> Grafana – приборная панель проекта, 2024 – URL: <a href="https://skillbox.ru/media/code/grafana-pribornaya-panel-proekta/?ysclid=m60exx0mp6582596561#stk-1">Ссылка</a>.
+				<li style="margin-left: 50px;"><a name="ref22"></a> Grafana: инструмент для удобной визуализации метрик мониторинга, 2020 – URL: <a href="https://cloud.vk.com/blog/grafana-instrument-udobnoy-vizualizatsii-metrik-monitoringa/?ysclid=m60f4884ms238637031">Ссылка</a>.
+				<li style="margin-left: 50px;"><a name="ref23"></a> Grafana. Dashboard anything. Observe everything, 2025 – URL: <a href="https://grafana.com/grafana/">Ссылка</a>.
+				<li style="margin-left: 50px;"><a name="ref24"></a> Clickhouse, Grafana и 3000 графиков. Как построить систему быстрых дашбордов, 2023 – URL: <a href="https://habr.com/ru/companies/ozontech/articles/774712/">Ссылка</a>.
+				<li style="margin-left: 50px;"><a name="ref25"></a> 10 Best Grafana Alternatives, 2023 – URL:<a href=" https://www.atatus.com/blog/grafana-alternatives/">Ссылка</a>.
+				<li style="margin-left: 50px;"><a name="ref26"></a> The Leading Grafana Alternatives, 2024 – URL: <a href="https://logit.io/blog/post/grafana-alternatives/">Ссылка</a>.
+				</ol>
+		
+		</div> <!-- maintext -->
+	
+	</div> <!-- middleblock -->
+
+	<footer>
+		<p>© 2025 | Personal page of Margarita Rustamovna Nagapetyan</p>
+	</footer>	
+
+</body>
+</html>
